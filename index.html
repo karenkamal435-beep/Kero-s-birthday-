@@ -1,0 +1,285 @@
+Enter<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kero Birthday ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* SCREEN */
+.screen{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.hidden{display:none;}
+
+/* BUTTON */
+button{
+padding:12px 22px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#ff4d88,#ff77aa);
+color:white;
+cursor:pointer;
+margin:10px;
+font-size:16px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* PINK CARD */
+.pink-box{
+background:pink;
+color:#7a003c;
+padding:25px;
+border-radius:20px;
+font-weight:bold;
+box-shadow:0 0 20px rgba(255,105,180,0.5);
+}
+
+/* QUIZ BUTTONS */
+.choice{
+display:block;
+margin:8px;
+}
+
+/* CONFETTI */
+.confetti{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* GALLERY */
+.gallery img{
+width:160px;
+margin:10px;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 10px rgba(255,255,255,0.1);
+}
+
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+/* CAPTION */
+.caption{
+display:none;
+margin-top:5px;
+background:#111;
+padding:10px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div class="screen" id="start">
+
+<div class="pink-box">
+Today is my love Kero's birthday 👀💗💗
+</div>
+
+<br>
+<button onclick="goQuiz()">ابدأ الكويز</button>
+</div>
+
+<!-- QUIZ -->
+<div class="screen hidden" id="quiz">
+
+<h2>Quick Quiz for Kero!</h2>
+<p>جاوب صح عشان تعدي 🤨</p>
+
+<div id="qbox"></div>
+
+<button onclick="checkQuiz()">جاوبت</button>
+
+</div>
+
+<!-- FAIL -->
+<div class="screen hidden" id="fail">
+<h2>😡 طب مفيش عيد ميلاد غير لما تجاوب صح</h2>
+</div>
+
+<!-- SUCCESS -->
+<div class="screen hidden" id="success">
+<h2>🌚✋🏻 كنت عارفه إنك هتجاوب صح</h2>
+</div>
+
+<!-- FINAL -->
+<div class="screen hidden" id="final">
+
+<h1>✦ a celebration ✦</h1>
+<h3>Let's Celebrate kero? 🫂</h3>
+
+<button onclick="celebrate()">celebrate🎊</button>
+
+<div id="confetti"></div>
+
+<hr>
+
+<h2>Memories💗</h2>
+<p>Our beautiful moment 🌚💗</p>
+
+<div class="gallery">
+
+<img src="photo1.jpg" onclick="toggle('c1')">
+<div class="caption" id="c1">9/1/2026👀💗<br>أول صورة لينا ✋🏻💗</div>
+
+<img src="photo2.jpg" onclick="toggle('c2')">
+<div class="caption" id="c2">16/1/2026👀💗<br>الماتشينج الصدفة 😂💗</div>
+
+<img src="photo3.jpg" onclick="toggle('c3')">
+<div class="caption" id="c3">6/2/2026👀💗<br>يوم مميز جدًا 🥺💗</div>
+
+<img src="photo4.jpg" onclick="toggle('c4')">
+<div class="caption" id="c4">21/2/2026👀💗<br>صورنا التافهة 😂💗</div>
+
+<img src="photo5.jpg" onclick="toggle('c5')">
+<div class="caption" id="c5">12/4/2026👀💗<br>عيد الصيف 💗</div>
+
+</div>
+
+<hr>
+
+<!-- MESSAGE FIRST -->
+<h2>💌 Message</h2>
+<p>
+بحبك جدا وهفضل احبك دايما.. وفخوره بيك 🫂💗<br><br>
+
+وجودك فارق معايا جدًا 💗<br>
+وانا معاكو بحس بالأمان 🫂💗
+</p>
+
+<hr>
+
+<!-- VIDEO -->
+<h2>✦ a message ✦</h2>
+<p>Watch This 🎬</p>
+
+<video width="300" controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<script>
+
+let ans={q1:false,q2:false,q3:false};
+
+/* QUIZ */
+function goQuiz(){
+
+document.getElementById("start").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+
+document.getElementById("qbox").innerHTML=`
+
+<p>بتحب مين اكتر؟</p>
+<button class="choice" onclick="pick('q1','wrong')">مكرونه بالبشاميل</button>
+<button class="choice" onclick="pick('q1','wrong')">ميسي</button>
+<button class="choice" onclick="pick('q1','right')">انا♡</button>
+
+<hr>
+
+<p>ايه اكتر حاجه ممكن تبسطك؟</p>
+<button class="choice" onclick="pick('q2','wrong')">وانت بتكلمني</button>
+<button class="choice" onclick="pick('q2','wrong')">وانت معايا</button>
+<button class="choice" onclick="pick('q2','wrong')">وجود كارين</button>
+<button class="choice" onclick="pick('q2','right')">جميع ما سبق</button>
+
+<hr>
+
+<p>لو كسرتلك حاجة بتحبها؟</p>
+<button class="choice" onclick="pick('q3','wrong')">هزعق</button>
+<button class="choice" onclick="pick('q3','right')">فداكي</button>
+<button class="choice" onclick="pick('q3','wrong')">كل حاجة بتبوظيها</button>
+
+`;
+
+}
+
+/* PICK */
+function pick(q,type){
+if(type=="right"){
+ans[q]=true;
+}else{
+ans[q]=false;
+alert("😡 مفيش عيد ميلاد غير لما تجاوب صح");
+}
+}
+
+/* CHECK */
+function checkQuiz(){
+
+if(ans.q1 && ans.q2 && ans.q3){
+
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("success").classList.remove("hidden");
+
+setTimeout(()=>{
+document.getElementById("success").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+},2000);
+
+}else{
+document.getElementById("fail").classList.remove("hidden");
+}
+
+}
+
+/* CONFETTI */
+function celebrate(){
+
+for(let i=0;i<60;i++){
+let d=document.createElement("div");
+d.classList.add("confetti");
+d.innerHTML="🎊";
+d.style.left=Math.random()*100+"vw";
+d.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(d);
+}
+
+}
+
+/* CAPTION TOGGLE */
+function toggle(id){
+let el=document.getElementById(id);
+el.style.display = el.style.display==="block"?"none":"block";
+}
+
+</script>
+
+</body>
+  </html>
